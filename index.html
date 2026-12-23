@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raio-X da NF-e: confira o XML da nota</title>
+<meta name="description" content="Solte o XML da NF-e e veja o que não bate: chave de acesso, CNPJ, impostos, IBS, CBS e totais. O arquivo não sai do seu navegador.">
+<meta name="theme-color" content="#00706f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2300706f' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffd23f' d='M3 3h1v10H3zM5 3h2v10H5zM8 3h1v10H8zM10 3h1v10h-1zM12 3h1v10h-1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Raio-X da NF-e</h1>
+    <p>Solte o XML da nota e veja o que não bate: chave, CNPJ, impostos e totais. O arquivo não sai do seu navegador.</p>
+  </div>
+  <label class="drop" id="drop"><input type="file" id="file" accept=".xml,text/xml,application/xml"><strong>Solte o XML aqui</strong><span>ou clique para escolher</span></label>
+</header>
+<main>
+  <section class="verdict" id="verdict" aria-live="polite"><div><p id="source"></p><h2 id="headline"></h2><p id="detail"></p></div>
+    <div class="play"><button type="button" id="damage">Estragar a nota</button><button type="button" class="alt" id="restore">Voltar ao exemplo</button></div></section>
+  <section id="wrong-box" hidden><h2>O que não bate</h2><ul id="wrong"></ul></section>
+  <section id="key-box"><h2>A chave, aberta</h2><p class="lead">Os 44 caracteres não são aleatórios. Cada trecho repete um dado da nota.</p><ol id="key"></ol></section>
+  <section><h2>A nota</h2><dl id="facts"></dl>
+    <div class="scroll" tabindex="0" role="region" aria-label="Itens da nota"><table id="items"><thead><tr><th>Item</th><th class="n">Qtd.</th><th class="n">Unitário</th><th class="n">Desconto</th><th class="n">Total</th></tr></thead><tbody></tbody></table></div>
+    <h3>Tributos destacados</h3><dl id="taxes"></dl></section>
+  <section><details id="right-box"><summary></summary><div id="right"></div></details></section>
+</main>
+<footer><p>É uma conferência de apoio. Não valida a assinatura digital nem consulta a SEFAZ, e não cobre todas as regras de validação. Notas com diferimento, redução ou devolução de IBS e CBS têm só as somas conferidas.</p><p>Feito por <a href="https://joaoacq.github.io/">João Vitor Acquesta</a>. <a href="https://github.com/JoaoAcq/raio-x-nfe">Ver o código</a></p></footer>
+</body>
+</html>

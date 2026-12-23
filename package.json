@@ -1,0 +1,7 @@
+{
+  "name": "raio-x-nfe",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test", "example": "node scripts/make-example.mjs" },
+  "devDependencies": { "@xmldom/xmldom": "^0.9.8" }
+}
